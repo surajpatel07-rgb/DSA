@@ -10,22 +10,19 @@
  */
 class Solution {
     public ListNode removeNthFromEnd(ListNode head, int n) {
-        int len = 0;
-        ListNode temp = head;
-        // length of ll calculate kr rha hu
-        while( temp != null){
-            len++;
-            temp = temp.next;        
-    }
-        if(len == n){
-            return head.next;
+        ListNode prev = head;
+        ListNode curr = head;
+        for( int i = 1; i <= n ; i++){
+             curr = curr.next;
+             if(curr == null){
+                return head.next;
+             }
         }
-    temp  = head;
-    // calculating the add address 
-    for(int i = 1; i < len - n; i++){
-        temp = temp.next;
+        while(curr.next != null){
+            curr = curr.next;
+            prev = prev.next;
+        }
+        prev.next = prev.next.next;
+        return head;
     }
-      temp.next = temp.next.next;
-      return head;
-}
 }
