@@ -8,27 +8,24 @@
  *     ListNode(int val, ListNode next) { this.val = val; this.next = next; }
  * }
  */
-
 class Solution {
     public ListNode oddEvenList(ListNode head) {
-
-        if (head == null || head.next == null) {
+        if(head == null || head.next == null){
             return head;
         }
-         ListNode odd = head;
-        ListNode even = head.next;
+        // more than one node
+        ListNode oddhead = head;
+        ListNode oddtail = head;
+        ListNode evenhead = head.next;
+        ListNode eventail = head.next;
 
-        ListNode evenHead = even;
-
-        while (even != null && even.next != null) {
-
-            odd.next = even.next;
-            odd = odd.next;
-
-            even.next = odd.next;
-            even = even.next;
+        while(eventail != null && eventail.next != null){
+        oddtail.next = eventail.next;
+        oddtail = eventail.next;
+        eventail.next = oddtail.next;
+        eventail = oddtail.next;
         }
-         odd.next = evenHead;
-            return head;
+        oddtail.next = evenhead;
+        return oddhead;
     }
 }
