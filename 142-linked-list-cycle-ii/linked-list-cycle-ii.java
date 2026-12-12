@@ -29,14 +29,13 @@ public class Solution {
     slow = slow.next;
     if(slow == fast){
         slow = head;
-    
-    while(slow != fast){
+      while( slow != fast){
         slow = slow.next;
         fast = fast.next;
-    }
-    return slow;
-    }
-  }
-   return null;
+      }
+      return slow;
     }
 }
+return null;
+    }
+    }
