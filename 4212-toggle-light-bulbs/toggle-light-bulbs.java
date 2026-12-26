@@ -1,15 +1,15 @@
 class Solution {
     public List<Integer> toggleLightBulbs(List<Integer> bulbs) {
-        HashMap<Integer,Integer> st = new HashMap<>();
+        HashSet<Integer> st = new HashSet<>();
         for( int nums: bulbs){
-            st.put(nums,st.getOrDefault(nums,0) + 1);
+          if( st.contains(nums)){
+            st.remove(nums);
+          }
+          else{
+            st.add(nums);
+          }
         }
-        List<Integer> ans = new ArrayList<>();
-        for( int key : st.keySet()){
-            if( st.get(key) % 2 != 0){
-                ans.add(key);
-            }
-        }
+    List<Integer> ans = new ArrayList<>(st);
         Collections.sort(ans);
         return ans;
     }
